@@ -16,6 +16,7 @@ in
     # Anything language- or project-specific belongs in a devshell rather than
     # here. This list is for tools worth having on PATH in every checkout.
     home.packages = with pkgs; [
+      codeowners
       dos2unix
       editorconfig-core-c
       fswatch
