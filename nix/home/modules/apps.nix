@@ -36,6 +36,7 @@ in
       with pkgs;
       [
         unstable.gram
+        unstable.halloy
         unstable.lapce
         unstable.lite-xl
         unstable.obsidian
