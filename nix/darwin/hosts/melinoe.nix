@@ -24,16 +24,27 @@
     casks = [
       "adobe-digital-editions"
       "blackhole-2ch"
+      "calibre"
       "inkscape"
-      "spotify"
+      "modrinth"
+      "orcaslicer"
+      "prusaslicer"
+
+      # I ran into more crashes with Prism Launcher when running in NixOS, so we
+      # just use homebrew for now.
+      "prismlauncher"
     ];
 
     # See nix/darwin/modules/common.nix — disabled until
     # nix-darwin/nix-darwin#1668 lands.
     masApps = lib.mkIf false {
       "Logic Pro" = 634148309;
+      "MediaInfo" = 510620098;
       "Meta" = 558317092;
       "Mp3tag" = 1532597159;
+
+      # Stuff I'm trying out
+      MusicBox = 1614730313;
     };
   };
 

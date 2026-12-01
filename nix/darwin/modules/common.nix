@@ -31,17 +31,20 @@
     ];
 
     casks = [
+      # Paid Apps
       "1password"
       "airbuddy"
       "alfred"
-      "calibre"
+      "mediamate"
+      "monodraw"
+      "soundsource"
 
-      # Discord refuses to launch until it has updated itself, which a
-      # read-only store path can't do, so it comes from a cask on macOS.
+      # A number of apps are really aggressive about updating on every launch
+      # and are just a pain if they're running in Nix, so we use homebrew.
       "discord"
+      "spotify"
 
-      "finicky"
-      "firefox"
+      # Fonts are much easier to install via homebrew rather than Nix.
       "font-jetbrains-mono"
       "font-monaspace"
       "font-terminus"
@@ -50,26 +53,19 @@
         args.require_sha = false;
       }
       "font-symbols-only-nerd-font"
+
+      # Open source tools
+      "finicky"
+      "firefox"
       "ghostty"
       "hammerspoon"
-      "mediamate"
-      "modrinth"
-      "monodraw"
       "mos"
       "openscad@snapshot"
-      "orcaslicer"
       "postgres-app"
-      "prismlauncher"
-      "prusaslicer"
-      "soundsource"
-      "textual"
       "thaw"
 
       # Stuff I'm trying out.
       "pinta"
-      "sol"
-      "utm"
-      "zotero"
     ];
 
     # Disabled until nix-darwin/nix-darwin#1668 lands — current mas
@@ -79,15 +75,11 @@
     masApps = lib.mkIf false {
       "CARROT Weather" = 993487541;
       "Dark Noise" = 1465439395;
-      MediaInfo = 510620098;
       Parcel = 375589283;
       Reeder = 1529448980;
       Things = 904280696;
       Todoist = 585829637;
       Xcode = 497799835;
-
-      # Stuff I'm trying out
-      MusicBox = 1614730313;
     };
   };
 
@@ -96,13 +88,8 @@
     zsh
   ];
 
-  # Until https://github.com/NixOS/nix/issues/7273 is fixed,
-  # auto-optimize-store should be left off. We can approximate it by using
-  # nix.optimize.automatic to run `nix store optimize` on a schedule.
-  # nix.settings.auto-optimize-store = true;
-  nix.optimise.automatic = true;
-
   nix.settings = {
+    auto-optimise-store = true;
     build-users-group = "nixbld";
     experimental-features = [ "nix-command flakes" ];
     trusted-users = [
