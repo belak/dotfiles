@@ -24,9 +24,20 @@
   # suspend but never starts up on resume, so we have to manually configure
   # that.
   hardware.apple.touchBar.enable = true;
+  hardware.apple.touchBar.settings.FontTemplate = "Monaspace Neon:bold";
+  # tiny-dfr runs as a system service, so it needs the font system-wide.
+  fonts.packages = [ pkgs.monaspace ];
   systemd.services.tiny-dfr = {
     wantedBy = [ "suspend.target" ];
     after = [ "suspend.target" ];
+  };
+
+  # Community Hydra cache from the t2linux wiki FAQ; avoids rebuilding linux-t2.
+  nix.settings = {
+    substituters = [ "https://cache.soopy.moe" ];
+    trusted-public-keys = [
+      "cache.soopy.moe-1:0RZVsQeR+GOh0VQI9rvnHz55nVXkFardDqfm4+afjPo="
+    ];
   };
 
   belak = {
