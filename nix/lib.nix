@@ -4,7 +4,7 @@
   disko,
   home-manager,
   darwin,
-  nixos-hardware-t2-fork,
+  nixos-hardware,
   ...
 }:
 {
@@ -17,7 +17,7 @@
     nixpkgs.lib.nixosSystem {
       specialArgs = {
         inherit self;
-        inherit nixos-hardware-t2-fork;
+        inherit nixos-hardware;
       };
 
       modules = [
