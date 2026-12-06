@@ -24,7 +24,11 @@
   # suspend but never starts up on resume, so we have to manually configure
   # that.
   hardware.apple.touchBar.enable = true;
-  hardware.apple.touchBar.settings.FontTemplate = "Monaspace Neon:bold";
+  hardware.apple.touchBar.settings = {
+    FontTemplate = "Monaspace Neon:bold";
+    # Show media icons by default; hold Fn for F-keys.
+    MediaLayerDefault = true;
+  };
   # tiny-dfr runs as a system service, so it needs the font system-wide.
   fonts.packages = [ pkgs.monaspace ];
   systemd.services.tiny-dfr = {
