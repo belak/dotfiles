@@ -29,21 +29,22 @@ in
     nixpkgs.allowedUnfree = [
       "1password"
       "discord"
+      "discord-unwrapped"
       "obsidian"
     ];
 
     home.packages =
       with pkgs;
       [
-        unstable.gram
-        unstable.halloy
-        unstable.lapce
-        unstable.lite-xl
-        unstable.obsidian
-        unstable.prismlauncher
-        unstable.zed-editor
+        gram
+        halloy
+        lapce
+        lite-xl
+        obsidian
+        prismlauncher
+        zed-editor
       ]
-      ++ lib.optionals pkgs.stdenv.isLinux [
+      ++ lib.optionals pkgs.stdenv.hostPlatform.isLinux [
         # These packages are available as both homebrew casks and nix packages,
         # but we prefer homebrew for various reasons.
         _1password-gui
@@ -55,10 +56,10 @@ in
         papers
         pinta
         resources
-        unstable.textadept
+        textadept
       ]
       # Discord refuses to launch until it has updated itself, which a
       # read-only store path can't do.
-      ++ lib.optional (pkgs.stdenv.isLinux && discordAvailable) discord;
+      ++ lib.optional (pkgs.stdenv.hostPlatform.isLinux && discordAvailable) discord;
   };
 }

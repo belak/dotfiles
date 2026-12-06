@@ -12,7 +12,8 @@ in
   options.belak = {
     username = lib.mkOption { default = "belak"; };
     homeDirectory = lib.mkOption {
-      default = if pkgs.stdenv.isDarwin then "/Users/${cfg.username}" else "/home/${cfg.username}";
+      default =
+        if pkgs.stdenv.hostPlatform.isDarwin then "/Users/${cfg.username}" else "/home/${cfg.username}";
     };
   };
 
@@ -55,7 +56,7 @@ in
       yq
       zstd
 
-      unstable.neovim
+      neovim
 
       # Rust tools
       fd
@@ -63,10 +64,10 @@ in
       ripgrep
 
       # Nix tools
-      #unstable.rippkgs
-      #unstable.rnix-lsp
-      unstable.nix-tree
-      unstable.nixfmt
+      #rippkgs
+      #rnix-lsp
+      nix-tree
+      nixfmt
 
       # Archive Formats
       p7zip
@@ -80,9 +81,9 @@ in
 
       # Stuff to try
       #gitui
-      unstable.helix
-      unstable.jujutsu
-      unstable.mdcat
+      helix
+      jujutsu
+      mdcat
     ];
 
     programs.direnv = {

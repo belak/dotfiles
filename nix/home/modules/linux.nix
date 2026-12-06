@@ -3,7 +3,7 @@ let
   inherit (pkgs) stdenv;
 in
 {
-  config = lib.mkIf stdenv.isLinux {
+  config = lib.mkIf stdenv.hostPlatform.isLinux {
     # All tweaks in this file should be linux-specific and should be commented
     # with the reason.
     home.packages = with pkgs; [

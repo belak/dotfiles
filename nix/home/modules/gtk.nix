@@ -15,7 +15,7 @@ in
   # Toolkit settings and font rendering only. Most of the desktop software I
   # use is gtk based, so this is shared by gnome and anything else (xfce and
   # friends) rather than living in a desktop-specific module.
-  config = lib.mkIf (cfg.enable && pkgs.stdenv.isLinux) {
+  config = lib.mkIf (cfg.enable && pkgs.stdenv.hostPlatform.isLinux) {
     fonts.fontconfig.enable = true;
 
     home.packages = with pkgs; [

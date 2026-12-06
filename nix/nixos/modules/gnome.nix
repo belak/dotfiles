@@ -25,7 +25,6 @@ in
       gnome-console
       gnome-maps
       gnome-music
-      gnome-photos
       gnome-tour
       gnome-weather
       simple-scan

@@ -64,7 +64,7 @@ in
 
     home.packages = with pkgs; [
       python314Packages.bugwarrior
-      taskopen
+      stable.taskopen # broken on unstable (needs pcre2 support in nim)
       taskwarrior-tui
       vit
     ];

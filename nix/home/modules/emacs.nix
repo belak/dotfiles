@@ -18,7 +18,7 @@ in
       let
         # Linux uses the pure GTK variant for better Wayland support. macOS uses
         # the native NS build.
-        myEmacs = if pkgs.stdenv.isDarwin then pkgs.unstable.emacs else pkgs.unstable.emacs-pgtk;
+        myEmacs = if pkgs.stdenv.hostPlatform.isDarwin then pkgs.emacs else pkgs.emacs-pgtk;
         emacsWithPackages = (emacsPackagesFor myEmacs).emacsWithPackages;
       in
       [
@@ -76,7 +76,7 @@ in
             epkgs.melpaPackages.yasnippet
             epkgs.melpaPackages.yasnippet-snippets
           ]
-          ++ lib.optionals stdenv.isDarwin [
+          ++ lib.optionals stdenv.hostPlatform.isDarwin [
             epkgs.melpaPackages.ns-auto-titlebar
           ]
         ))

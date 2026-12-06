@@ -1,5 +1,5 @@
 {
-  nixpkgs-unstable,
+  nixpkgs-stable,
   llm-agents,
   emacs-overlay,
   nix-vscode-extensions,
@@ -17,9 +17,12 @@
 
   emacs = emacs-overlay.overlays.default;
 
-  unstable = final: _prev: {
-    unstable = import nixpkgs-unstable {
-      inherit (final) config;
+  # Escape hatch for packages broken on unstable.
+  stable = final: _prev: {
+    stable = import nixpkgs-stable {
+      # Only carry over the unfree predicate; the full config has options
+      # stable nixpkgs doesn't accept.
+      config = { inherit (final.config) allowUnfreePredicate; };
       inherit (final.stdenv.hostPlatform) system;
     };
   };
