@@ -32,4 +32,14 @@ in
       }
     ];
   };
+
+  # With mutableUsers off, a missing password file locks the account, so refuse
+  # to switch without it.
+  system.preSwitchChecks.belakPasswordFile = ''
+    f=${config.users.users.belak.hashedPasswordFile}
+    if [ ! -s "$f" ]; then
+      echo "$f is missing or empty; see nix/nixos/users/belak/README.md" >&2
+      exit 1
+    fi
+  '';
 }

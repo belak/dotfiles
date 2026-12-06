@@ -3,6 +3,8 @@
 The login password is not in this repo. `hashedPasswordFile` points at
 `/etc/secrets/belak-password`, which has to exist on each machine before
 the first boot or the user is locked out (`users.mutableUsers` is false).
+A pre-switch check refuses `nixos-rebuild switch`/`boot`/`test` while the
+file is missing or empty.
 
 To set or change the password, as root:
 
