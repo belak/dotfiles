@@ -72,4 +72,20 @@
       ]
       ++ modules;
     };
+
+  # mkHomeDeploy turns a standalone home-manager config into a deploy-rs
+  # profile.
+  mkHomeDeploy =
+    homeConfig:
+    let
+      inherit (homeConfig.config.home) homeDirectory username;
+    in
+    {
+      user = username;
+      sshUser = username;
+      # Share home-manager's own profile so its generations and rollback
+      # still work.
+      profilePath = "${homeDirectory}/.local/state/nix/profiles/home-manager";
+      path = homeConfig.pkgs.deploy-rs.lib.activate.home-manager homeConfig;
+    };
 }

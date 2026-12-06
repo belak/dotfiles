@@ -46,6 +46,13 @@
       url = "github:numtide/llm-agents.nix";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+
+    deploy-rs = {
+      url = "github:serokell/deploy-rs";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+
+    nix-flatpak.url = "github:gmodena/nix-flatpak";
   };
 
   outputs =
@@ -98,10 +105,23 @@
 
         # There are some things nixos and nix-darwin can't provide; for everything
         # else there's home-manager.
-        #
-        # Note that this is no longer used - it is left around in case it's
-        # needed in the future.
-        homeConfigurations = { };
+        homeConfigurations = {
+          # Steam Deck OLED running SteamOS
+          "deck@cid" = myLib.mkHome {
+            system = "x86_64-linux";
+            modules = [
+              ./nix/home/users/belak/cid
+              inputs.nix-flatpak.homeManagerModules.nix-flatpak
+            ];
+          };
+        };
+
+        deploy.nodes = {
+          cid = {
+            hostname = "cid.elwert.dev";
+            profiles.home = myLib.mkHomeDeploy self.homeConfigurations."deck@cid";
+          };
+        };
       };
 
       perSystem =
@@ -114,6 +134,10 @@
         }:
         {
           _module.args.pkgs = inputs.nixpkgs.legacyPackages.${system};
+
+          devShells.default = pkgs.mkShell {
+            packages = [ pkgs.deploy-rs ];
+          };
 
           formatter = pkgs.treefmt.withConfig {
             runtimeInputs = [ pkgs.nixfmt ];

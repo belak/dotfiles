@@ -15,3 +15,5 @@ sudo nixos-rebuild switch --flake ~/.dotfiles#kuja
 
 NixOS hosts need a login password provisioned by hand before the first boot.
 See [the user module](nix/nixos/users/belak/README.md).
+The Steam Deck runs SteamOS with standalone home-manager; see
+[its setup notes](nix/home/users/belak/README.md).
