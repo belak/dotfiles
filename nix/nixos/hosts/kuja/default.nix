@@ -40,6 +40,17 @@
     ];
   };
 
+  # That cache builds linux-t2 against stable nixpkgs, so build it from stable
+  # too to keep getting cache hits.
+  boot.kernelPackages = lib.mkForce (
+    pkgs.stable.linuxPackagesFor (
+      pkgs.stable.callPackage "${nixos-hardware}/apple/t2/pkgs/linux-t2" { }
+    )
+  );
+  # Unstable reads these defaults from kernel attrs stable kernels lack.
+  hardware.deviceTree.enable = false;
+  system.boot.loader.kernelFile = pkgs.stable.stdenv.hostPlatform.linux-kernel.target;
+
   belak = {
     gnome.enable = true;
   };
