@@ -24,6 +24,9 @@ vim/view
 # git related
 config/git/config.*
 
+# finicky related
+config/finicky/*.local.js
+
 # emacs related
 *.elc
 config/emacs/custom.el
