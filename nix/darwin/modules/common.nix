@@ -1,5 +1,23 @@
 { lib, pkgs, ... }:
 {
+  nix = {
+    settings = {
+      auto-optimise-store = true;
+      build-users-group = "nixbld";
+      experimental-features = [ "nix-command flakes" ];
+      trusted-users = [
+        "root"
+        "belak"
+        "kaleb.elwert"
+      ];
+      warn-dirty = false;
+    };
+
+    extraOptions = ''
+      !include /etc/nix/tokens.conf
+    '';
+  };
+
   environment.systemPackages = with pkgs; [
     mas
     vim
@@ -87,18 +105,6 @@
     fish
     zsh
   ];
-
-  nix.settings = {
-    auto-optimise-store = true;
-    build-users-group = "nixbld";
-    experimental-features = [ "nix-command flakes" ];
-    trusted-users = [
-      "root"
-      "belak"
-      "kaleb.elwert"
-    ];
-    warn-dirty = false;
-  };
 
   system.defaults = {
     dock = {
