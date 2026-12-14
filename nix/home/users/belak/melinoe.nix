@@ -23,6 +23,7 @@
 
   home.packages = with pkgs; [
     llm-agents.claude-code
+    llm-agents.codex
     llm-agents.pi
     nodejs # npm is needed by pi
 
