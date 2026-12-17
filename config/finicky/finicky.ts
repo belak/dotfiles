@@ -4,14 +4,52 @@ let { localizedName, name } = finicky.getSystemInfo();
 
 const isWorkComputer = localizedName.startsWith('COMP_');
 
+// Load optional gitignored *.local.js config next to this file. The
+// template-literal require lets the bundle build when a file is missing.
+function loadLocal(name, fallback) {
+  try {
+    return require(`./${name}.local.js`).default;
+  } catch {
+    return fallback;
+  }
+}
+
 // Slack hostnames mapped to team IDs, from Slack's storage/root-state.json.
-// These live in the gitignored slack-teams.local.js next to this file. The
-// template-literal require lets the bundle build when that file is missing.
-let slackTeams = {};
-try {
-  const name = 'slack-teams';
-  slackTeams = require(`./${name}.local.js`).default;
-} catch {}
+const slackTeams = loadLocal('slack-teams', {});
+
+// Chrome profile names mapped to URL matching rules:
+// { hostnames, googleIdpIds, googleClientIds, googleHostedDomains }.
+const chromeProfiles = loadLocal('chrome-profiles', {});
+
+const chromeProfileHandlers = Object.entries(chromeProfiles).map(
+  ([profile, rules]) => {
+    const matchHostnames = rules.hostnames?.length
+      ? finicky.matchHostnames(rules.hostnames)
+      : null;
+
+    return {
+      match: (url) => {
+        if (matchHostnames?.(url)) {
+          return true;
+        }
+        if (url.host !== 'accounts.google.com') {
+          return false;
+        }
+        const idpId = url.searchParams.get('idpid');
+        const clientId = url.searchParams.get('client_id');
+        const hd = url.searchParams.get('hd');
+        const loginHintDomain = url.searchParams.get('login_hint')?.split('@')[1];
+        return Boolean(
+          (idpId && rules.googleIdpIds?.includes(idpId)) ||
+          (clientId && rules.googleClientIds?.includes(clientId)) ||
+          (hd && rules.googleHostedDomains?.includes(hd)) ||
+          (loginHintDomain && rules.googleHostedDomains?.includes(loginHintDomain))
+        );
+      },
+      browser: { name: 'Google Chrome', profile },
+    };
+  }
+);
 
 const slackArchivePath = /^\/archives\/([A-Z0-9]+)(?:\/p(\d{7,}))?\/?$/;
 
@@ -72,6 +110,7 @@ export default {
       ],
       browser: 'Firefox'
     },
+    ...chromeProfileHandlers,
     {
       // Open any link from Slack which doesn't match the above rules in Google Chrome. This allows us to have specific URLs opened in specific browsers and fall back to checking based on
       match: (url, { opener }) => opener?.bundleId === "com.tinyspeck.slackmacgap",
