@@ -8,22 +8,14 @@
     emacs.enable = true;
     ghostty.enable = true;
     vscode.enable = true;
-
-    # Taskwarrior
-    taskwarrior.enable = true;
-    # We do not set taskwarrior.sync.* here because that would leak the URL credentials
-    # and client ID in the public repo. All sync config goes in ~/.taskrc.local instead.
-
   };
 
   nixpkgs.allowedUnfree = [
     "claude-code"
-    #"spotify"
   ];
 
   home.packages = with pkgs; [
     llm-agents.claude-code
-    llm-agents.codex
     llm-agents.pi
     nodejs # npm is needed by pi
 
